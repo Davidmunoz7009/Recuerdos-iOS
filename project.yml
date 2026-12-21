@@ -1,0 +1,29 @@
+name: Recuerdos
+options: {bundleIdPrefix: com.david, deploymentTarget: {iOS: "26.0"}}
+settings: {SWIFT_VERSION: "5.0", TARGETED_DEVICE_FAMILY: "1"}
+targets:
+  Recuerdos:
+    type: application
+    platform: iOS
+    sources: [App, Shared]
+    dependencies: [{target: RecuerdosWidget}]
+    settings: {PRODUCT_BUNDLE_IDENTIFIER: com.david.recuerdos}
+    info:
+      path: App/Info.plist
+      properties:
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        NSSupportsLiveActivities: true
+        NSCameraUsageDescription: Para hacer tus instantáneas.
+        NSPhotoLibraryUsageDescription: Para guardarlas en el álbum Recuerdos.
+        NSFaceIDUsageDescription: Para que solo tú puedas abrir la app.
+  RecuerdosWidget:
+    type: app-extension
+    platform: iOS
+    sources: [Widget, Shared]
+    settings: {PRODUCT_BUNDLE_IDENTIFIER: com.david.recuerdos.widget}
+    info:
+      path: Widget/Info.plist
+      properties:
+        CFBundleDisplayName: Recuerdos
+        NSExtension: {NSExtensionPointIdentifier: com.apple.widgetkit-extension}
