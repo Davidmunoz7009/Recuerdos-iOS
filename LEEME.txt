@@ -1,0 +1,4 @@
+Compilación de Recuerdos
+El workflow de GitHub Actions compila Recuerdos para iOS sin firma.
+Abre Actions > Crear IPA. Cuando termine correctamente, descarga el artefacto Recuerdos-ipa.
+El IPA queda sin firmar para que puedas firmarlo con tu Apple ID.
